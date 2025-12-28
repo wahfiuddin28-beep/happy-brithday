@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday 🤍</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ffd6e0,#cdb4db);
+  font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+  background:white;
+  width:340px;
+  padding:22px;
+  border-radius:20px;
+  text-align:center;
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+}
+
+h1{
+  color:#ff5d8f;
+  margin-bottom:10px;
+}
+
+#text, #ending{
+  font-size:14px;
+  color:#444;
+  line-height:1.6;
+  white-space:pre-line;
+}
+
+#ending{
+  margin-top:12px;
+  opacity:0;
+  display:none;
+  transition:opacity 2s;
+}
+
+button{
+  margin-top:12px;
+  padding:8px 16px;
+  border:none;
+  border-radius:20px;
+  background:#ff5d8f;
+  color:white;
+  font-size:13px;
+}
+
+.bubu{
+  font-size:32px;
+  margin-top:10px;
+  animation:goyang 1.5s infinite;
+}
+@keyframes goyang{
+  0%{transform:rotate(0);}
+  50%{transform:rotate(8deg);}
+  100%{transform:rotate(0);}
+}
+
+.tap{
+  font-size:11px;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎹 Musik piano pelan -->
+<audio id="music" loop playsinline>
+  <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_3c2c4a1d0b.mp3?filename=calm-piano-113988.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <h1>🎉 Selamat Ulang Tahun 🎉</h1>
+
+  <div id="text"></div>
+
+  <button id="endingBtn" style="display:none" onclick="showEnding()">
+    💌 baca terakhir
+  </button>
+
+  <div id="ending">
+    makasih yaa udah pernah jadi bagian  
+    dari cerita aku 🤍  
+    mungkin sekarang jalannya beda,  
+    tapi doaku tetap sama.  
+    bahagia selalu yaa 🤍😊
+    kamu punya ruang sendiri di sini.. di hati 🤍
+  </div>
+
+  <div class="bubu">🤍🤍🎹</div>
+
+  <button onclick="playMusic()">▶ putar musik</button>
+  
+ <script>
+function playMusic(){
+  const audio = document.getElementById("music");
+  audio.play().catch(err=>{
+    alert("Tap sekali lagi ya 🤍");
+  });
+}
+</script>
+
+
+<script>
+const mainText = `
+haii sayang 🤍
+
+hari ini harus nya hari yang special buat km,
+tp maaf aku ga bisa kasih yang special 😌..
+
+selamat ulang tahun baby akuh 🤍
+maaf ya aku ga bisa ngasih km apa2 😌
+maaf jg yaa akhir2 ini aku bingung,
+hati sama keadaan ga singkron wkwk..
+
+tp ttp semua rasa itu sama,
+ga berubah ko.
+bahagia terus yaa walau ga am aku..
+semoga km nemuin kebahagian km,
+yg jelas2 bukan aku 😊
+`;
+
+let i = 0;
+function typing(){
+  if(i < mainText.length){
+    document.getElementById("text").innerHTML += mainText.charAt(i);
+    i++;
+    setTimeout(typing,90);
+  } else {
+    document.getElementById("endingBtn").style.display = "inline-block";
+  }
+}
+typing();
+
+function showEnding(){
+  const end = document.getElementById("ending");
+  end.style.display = "block";
+  setTimeout(()=>{ end.style.opacity = 1; },100);
+}
+
+function playMusic(){
+  document.getElementById("music").play();
+}
+</script>
+
+</body>
+</html>
